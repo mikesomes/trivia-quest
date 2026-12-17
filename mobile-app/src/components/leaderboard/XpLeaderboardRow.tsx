@@ -1,5 +1,6 @@
 import React from 'react'
 import { View, Text, StyleSheet } from 'react-native'
+import { Medal } from 'phosphor-react-native'
 import type { LeaderboardEntry } from '../../types/api'
 import { colors, spacing, fontSize, radius } from '../../constants/theme'
 import { formatNumber } from '../../utils/format'
@@ -37,9 +38,9 @@ export function XpLeaderboardRow({ entry, isCurrentUser, xpGap, nextRankName }: 
     <View style={rowStyle}>
       <View style={styles.rankCol}>
         {isTop3 ? (
-          <Text style={[styles.medal, isTop3 && { fontSize: isCurrentUser ? 22 : 20 }]}>
-            {podium.medal}
-          </Text>
+          <View accessible accessibilityLabel={`Rank ${entry.rank}`}>
+            <Medal weight="fill" size={isCurrentUser ? 26 : 24} color={podium.medal} />
+          </View>
         ) : (
           <View style={[styles.rankBadge, isCurrentUser && styles.currentUserRankBadge]}>
             <Text style={[styles.rankText, isCurrentUser && styles.currentUserRankText]}>
@@ -102,9 +103,6 @@ const styles = StyleSheet.create({
   rankCol: {
     width: 44,
     alignItems: 'center',
-  },
-  medal: {
-    fontSize: 20,
   },
   rankBadge: {
     width: 36,
