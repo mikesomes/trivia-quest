@@ -256,15 +256,15 @@ async function handler(req: Request, requestId: string): Promise<Response> {
   await supabase.rpc('increment_times_used', { question_ids: questions.map(q => q.id) })
 
   // Deduct only equipped items from inventory and reset equipped loadout
-  const eqBoosterCount = Math.min(userInventory?.equipped_xp_booster ?? 0, userInventory?.inventory_xp_booster ?? 0)
+  const eqBoosterCount = Math.min(userRow?.equipped_xp_booster ?? 0, userRow?.inventory_xp_booster ?? 0)
   if (eqLives > 0 || eqHammers > 0 || eqShields > 0 || eqBoosterCount > 0) {
     await supabase
       .from('users')
       .update({
-        inventory_lives:       Math.max(0, (userInventory?.inventory_lives      ?? 0) - eqLives),
-        inventory_hammers:     Math.max(0, (userInventory?.inventory_hammers    ?? 0) - eqHammers),
-        inventory_shields:     Math.max(0, (userInventory?.inventory_shields    ?? 0) - eqShields),
-        inventory_xp_booster:  Math.max(0, (userInventory?.inventory_xp_booster ?? 0) - eqBoosterCount),
+        inventory_lives:       Math.max(0, (userRow?.inventory_lives      ?? 0) - eqLives),
+        inventory_hammers:     Math.max(0, (userRow?.inventory_hammers    ?? 0) - eqHammers),
+        inventory_shields:     Math.max(0, (userRow?.inventory_shields    ?? 0) - eqShields),
+        inventory_xp_booster:  Math.max(0, (userRow?.inventory_xp_booster ?? 0) - eqBoosterCount),
         equipped_lives:       0,
         equipped_hammers:     0,
         equipped_shields:     0,
