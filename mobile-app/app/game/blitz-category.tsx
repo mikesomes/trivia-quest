@@ -51,7 +51,10 @@ export default function BlitzCategoryScreen() {
         <Text style={styles.subtitle}>Choose a topic — {GAME_CONFIG.BLITZ_SECONDS} seconds on the clock</Text>
 
         <View style={styles.grid}>
-          {CATEGORIES.filter((cat) => !cat.modeOnly).map((cat) => {
+          {/* Coming-soon tiles stay hidden for the App Store build: App Review
+              rejects placeholder content (2.1), and one of them names a
+              third-party franchise (5.2.1). */}
+          {CATEGORIES.filter((cat) => !cat.modeOnly && !cat.comingSoon).map((cat) => {
             const isDisabled = cat.comingSoon || createRound.isPending
             return (
               <AnimatedPressable
