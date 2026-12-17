@@ -15,19 +15,13 @@
     "preview": {
       "distribution": "internal",
       "channel": "preview",
-      "environment": "preview",
-      "env": {
-        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
-      }
+      "environment": "preview"
     },
     "production": {
       "distribution": "store",
       "channel": "production",
       "autoIncrement": true,
-      "environment": "production",
-      "env": {
-        "SENTRY_DISABLE_AUTO_UPLOAD": "true"
-      }
+      "environment": "production"
     }
   },
   "submit": {
