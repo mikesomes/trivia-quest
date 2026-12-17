@@ -37,7 +37,14 @@
       "expo-font",
       "expo-updates",
       "expo-notifications",
-      "@sentry/react-native"
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "organization": "spice-regimen",
+          "project": "trivia-quest"
+        }
+      ]
     ],
     "updates": {
       "enabled": true,
