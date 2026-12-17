@@ -3,6 +3,7 @@ import { requireAuth, isAuthError } from '../_shared/auth.ts'
 import { createServiceClient } from '../_shared/supabaseClient.ts'
 import { errorResponse, jsonResponse } from '../_shared/errors.ts'
 import { parseBody } from '../_shared/validation.ts'
+import { validateDisplayName } from '../_shared/displayName.ts'
 
 Deno.serve(async (req) => {
   const corsResult = handleCors(req)
@@ -15,11 +16,9 @@ Deno.serve(async (req) => {
   const body = await parseBody<{ displayName?: unknown }>(req)
   if (body instanceof Response) return body
 
-  if (typeof body.displayName !== 'string') return errorResponse('displayName is required', 400)
-
-  const name = body.displayName.trim()
-  if (name.length < 1 || name.length > 20) return errorResponse('Name must be 1–20 characters', 400)
-  if (!/^[a-zA-Z0-9 _\-!.]+$/.test(name)) return errorResponse('Name contains invalid characters', 400)
+  const result = validateDisplayName(body.displayName)
+  if (!result.ok) return errorResponse(result.error, 400)
+  const name = result.name
 
   const supabase = createServiceClient()
   const { error } = await supabase
