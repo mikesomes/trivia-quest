@@ -53,6 +53,16 @@ export function identifyUser(userId: string | null) {
   } catch {}
 }
 
+/** Forget the current identity, e.g. after the account is deleted, so the
+ * replacement anonymous account starts as a new person rather than merging
+ * into the deleted one. */
+export function resetAnalyticsUser() {
+  if (!client) return
+  try {
+    client.reset()
+  } catch {}
+}
+
 function capture(event: string, properties?: Record<string, unknown>) {
   if (!client) return
   try {

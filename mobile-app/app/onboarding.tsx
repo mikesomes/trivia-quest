@@ -10,6 +10,7 @@ import { haptics } from '../src/lib/haptics'
 import { colors, spacing, fontSize, radius } from '../src/constants/theme'
 import { AnimatedPressable } from '../src/components/ui/AnimatedPressable'
 import { profileApi } from '../src/api/profile'
+import { isApiError } from '../src/api/client'
 import { storage } from '../src/utils/storage'
 import { useAuthStore } from '../src/store/authStore'
 import { GameIcon, type GameIconName } from '../src/components/icons'
@@ -112,8 +113,10 @@ function NameSlide({ width, onDone }: { width: number; onDone: () => void }) {
       await storage.setOnboardingDone()
       haptics.reward()
       onDone()
-    } catch {
-      setError('Could not save your name. Try again.')
+    } catch (err) {
+      // A 400 carries a user-facing reason (e.g. a blocked name); anything
+      // else is transient.
+      setError(isApiError(err) && err.status === 400 ? err.message : 'Could not save your name. Try again.')
       setLoading(false)
     }
   }

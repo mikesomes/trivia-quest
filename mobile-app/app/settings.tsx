@@ -1,15 +1,41 @@
-import React from 'react'
-import { View, Text, StyleSheet, Switch } from 'react-native'
+import React, { useState } from 'react'
+import { View, Text, StyleSheet, Switch, Alert, ActivityIndicator } from 'react-native'
 import { router } from 'expo-router'
+import { useQueryClient } from '@tanstack/react-query'
 import { ScreenWrapper } from '../src/components/ui/ScreenWrapper'
 import { AnimatedPressable } from '../src/components/ui/AnimatedPressable'
 import { AppIcon } from '../src/components/ui/AppIcon'
 import { colors, spacing, fontSize, radius } from '../src/constants/theme'
 import { useSoundMuted } from '../src/hooks/useSoundMuted'
 import { setSoundMuted } from '../src/lib/sound'
+import { deleteAccountAndReset } from '../src/lib/deleteAccount'
 
 export default function SettingsScreen() {
   const muted = useSoundMuted()
+  const queryClient = useQueryClient()
+  const [deleting, setDeleting] = useState(false)
+
+  const runDelete = async () => {
+    setDeleting(true)
+    try {
+      await deleteAccountAndReset(queryClient)
+      router.replace('/')
+    } catch {
+      setDeleting(false)
+      Alert.alert('Could not delete account', 'Check your connection and try again.')
+    }
+  }
+
+  const confirmDelete = () => {
+    Alert.alert(
+      'Delete account?',
+      'This permanently deletes your name, scores, XP, coins, achievements and all gameplay history. It cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete', style: 'destructive', onPress: runDelete },
+      ]
+    )
+  }
 
   return (
     <ScreenWrapper>
@@ -33,6 +59,22 @@ export default function SettingsScreen() {
           thumbColor={colors.textPrimary}
         />
       </View>
+
+      <Text style={styles.sectionLabel}>Account</Text>
+      <AnimatedPressable
+        style={styles.row}
+        onPress={confirmDelete}
+        disabled={deleting}
+        accessibilityRole="button"
+        accessibilityLabel="Delete account"
+        accessibilityHint="Permanently deletes your account and all gameplay data"
+      >
+        <Text style={styles.dangerText}>Delete Account</Text>
+        {deleting && <ActivityIndicator color={colors.incorrect} />}
+      </AnimatedPressable>
+      <Text style={styles.hint}>
+        Permanently removes your name, scores and progress. You'll start over as a new player.
+      </Text>
     </ScreenWrapper>
   )
 }
@@ -48,6 +90,15 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
     marginBottom: spacing.lg,
   },
+  sectionLabel: {
+    fontSize: fontSize.sm,
+    fontWeight: '700',
+    color: colors.textMuted,
+    textTransform: 'uppercase',
+    paddingHorizontal: spacing.lg,
+    marginTop: spacing.xl,
+    marginBottom: spacing.sm,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -62,4 +113,11 @@ const styles = StyleSheet.create({
   },
   rowLabel: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   rowLabelText: { fontSize: fontSize.md, fontWeight: '700', color: colors.textPrimary },
+  dangerText: { fontSize: fontSize.md, fontWeight: '700', color: colors.incorrect },
+  hint: {
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
+    paddingHorizontal: spacing.lg,
+    marginTop: spacing.sm,
+  },
 })

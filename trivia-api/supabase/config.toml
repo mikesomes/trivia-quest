@@ -84,6 +84,9 @@ verify_jwt = false
 [functions.update-profile]
 verify_jwt = false
 
+[functions.delete-account]
+verify_jwt = false
+
 [functions.complete-daily-challenge]
 verify_jwt = false
 

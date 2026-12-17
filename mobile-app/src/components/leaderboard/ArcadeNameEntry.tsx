@@ -5,6 +5,7 @@ import {
 } from 'react-native'
 import { colors, spacing, fontSize, radius } from '../../constants/theme'
 import { profileApi } from '../../api/profile'
+import { isApiError } from '../../api/client'
 import { AnimatedPressable } from '../ui/AnimatedPressable'
 import { tabularNums } from '../ui/Typography'
 
@@ -40,8 +41,8 @@ export function ArcadeNameEntry({ onSubmit }: Props) {
     try {
       await profileApi.setDisplayName(trimmed)
       onSubmit(trimmed)
-    } catch {
-      setError('Failed to save. Try again.')
+    } catch (err) {
+      setError(isApiError(err) && err.status === 400 ? err.message : 'Failed to save. Try again.')
       setSaving(false)
     }
   }
