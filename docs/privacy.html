@@ -28,7 +28,7 @@
 <body>
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="meta">Trivia Quest &nbsp;·&nbsp; Last updated: April 24, 2026</p>
+    <p class="meta">Trivia Quest &nbsp;·&nbsp; Last updated: December 17, 2026</p>
 
     <h2>Who we are</h2>
     <p>Trivia Quest is a mobile trivia game developed and operated by Mike Somers. Questions about this policy? Contact us at <a href="mailto:somersm8@gmail.com">somersm8@gmail.com</a>.</p>
@@ -40,6 +40,7 @@
       <li><strong>Display name</strong> — a name you choose (or a random default). Shown on the leaderboard.</li>
       <li><strong>Gameplay data</strong> — rounds played, answers submitted, XP earned, items purchased with in-game coins, and leaderboard scores.</li>
       <li><strong>Crash and error reports</strong> — if the app crashes, a report is sent to Sentry (sentry.io) containing the stack trace and basic device information (OS version, device model). No personal data is included.</li>
+      <li><strong>Usage analytics</strong> — events describing how the app is used (for example: a round started or finished, a question answered correctly or not, a screen opened), tied to your anonymous user ID and sent to PostHog (posthog.com). These events contain no name, email, or contact details.</li>
     </ul>
     <p>We do <strong>not</strong> collect: real name, email, location, contacts, camera/microphone input, or any payment information.</p>
 
@@ -47,17 +48,19 @@
     <ul>
       <li>To save your game progress and display it on the leaderboard.</li>
       <li>To diagnose crashes and improve app stability (Sentry crash reports).</li>
+      <li>To understand which features and questions work well, so we can improve the game (PostHog usage analytics).</li>
     </ul>
     <p>We do <strong>not</strong> sell, rent, or share your data with advertisers or third-party marketers.</p>
 
     <h2>Where data is stored</h2>
     <p>Gameplay data is stored in <strong>Supabase</strong> (supabase.com), a PostgreSQL database hosted on AWS. Data may reside in the United States or European Union depending on your project region.</p>
     <p>Crash reports are processed by <strong>Sentry</strong> (sentry.io), hosted in the United States.</p>
+    <p>Usage analytics are processed by <strong>PostHog</strong> (posthog.com), hosted in the United States.</p>
 
     <h2>Data retention and deletion</h2>
     <p>Your data is retained for as long as you use the app. You can permanently delete your account and all associated gameplay data at any time from within the app:</p>
     <p><strong>Profile tab → Settings (gear icon) → Delete Account</strong></p>
-    <p>Deletion is immediate and irreversible. Your anonymous user ID, display name, scores, and all gameplay history are permanently removed.</p>
+    <p>Deletion is immediate and irreversible. Your anonymous user ID, display name, scores, and all gameplay history are permanently removed from our database. The app then starts you over as a new anonymous player. Crash reports and analytics events already sent to Sentry and PostHog are not linked to any personal information and expire under those services' standard retention periods; to have them removed as well, email us your request.</p>
 
     <h2>Children's privacy</h2>
     <p>Trivia Quest is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided data, please contact us and we will delete it promptly.</p>
