@@ -143,4 +143,13 @@ Expect a 9+ or 13+ rating once user-generated content is declared. Either is con
 ## Screenshots
 
 Required set: **6.9" iPhone**, 1320 × 2868 portrait, 3–10 images. Apple scales these down for smaller iPhones.
-Captured from the iPhone 17 Pro Max simulator into `store/screenshots/`.
+Captured from the iPhone 17 Pro Max simulator into `store/screenshots/` (alpha channel removed, as App Store Connect requires). Upload in this order:
+
+1. `01-gameplay.png`: a correct answer revealed, +25 XP and the streak building
+2. `02-results.png`: round results with level-up, XP breakdown and achievements unlocked
+3. `03-categories.png`: the nine categories
+4. `04-home.png`: home with the Daily Challenge and the three modes
+5. `05-profile.png`: player profile and stats
+6. `06-shop.png`: power-up shop
+
+The leaderboard is left out for now: production only has development accounts on it. Add a leaderboard shot after launch, once real players fill it.
