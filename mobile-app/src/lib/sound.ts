@@ -26,12 +26,15 @@ export function subscribeSoundMuted(listener: Listener): () => void {
 
 /** Call once at app boot. Consolidates the audio-session setup that used to be
  * repeated in every file with a player (useSoundEffects, useMenuMusic,
- * results/gameover/sudden-death-over), and adds the background-playback
- * config the lock screen needs. */
+ * results/gameover/sudden-death-over).
+ *
+ * Audio deliberately stops when the app is backgrounded: menu music is not a
+ * feature that warrants the iOS background-audio mode, and App Review rejects
+ * apps that declare it without one (guideline 2.5.4). */
 export function initAudioSession(): void {
   setAudioModeAsync({
     playsInSilentMode: true,
-    shouldPlayInBackground: true,
+    shouldPlayInBackground: false,
     interruptionMode: 'mixWithOthers',
   }).catch(() => {})
 }
