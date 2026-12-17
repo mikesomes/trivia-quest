@@ -24,7 +24,7 @@ const SLIDES = [
     accentColor: '#6c63ff',
     gradientColors: ['#1a1040', '#0f0f1a'] as const,
     title: 'Welcome to\nTrivia Quest',
-    body: 'Test your knowledge across dozens of categories. Compete globally, conquer daily challenges, and see how far your brain takes you.',
+    body: 'Test your knowledge across 10,000+ questions in nine categories. Compete globally, conquer daily challenges, and see how far your brain takes you.',
     extras: null,
   },
   {
